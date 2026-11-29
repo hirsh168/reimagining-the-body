@@ -134,12 +134,23 @@
       margin-bottom: 0;
     }
 
+    /* Masonry Columns: eliminates empty vertical gaps between cards */
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 1.75rem;
-      align-items: start;
+      column-count: 3;
+      column-gap: 1.75rem;
       margin-bottom: 3.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        column-count: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        column-count: 1;
+      }
     }
 
     .work-card {
@@ -147,8 +158,11 @@
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      display: inline-block;
+      width: 100%;
+      margin-bottom: 1.75rem;
+      break-inside: avoid;
+      page-break-inside: avoid;
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     }
 
@@ -171,9 +185,6 @@
 
     .work-content {
       padding: 1.35rem 1.5rem 1.5rem;
-      flex-grow: 1;
-      display: flex;
-      flex-direction: column;
     }
 
     .work-title {
@@ -198,7 +209,7 @@
 
     .presentation-link {
       display: inline-block;
-      margin-top: auto;
+      margin-top: 0.35rem;
       color: var(--accent);
       font-weight: 600;
       font-size: 0.92rem;
@@ -362,21 +373,6 @@
       <!-- WORK 3 -->
       <article class="work-card">
         <div class="media-wrapper">
-          <img src="Shades.jpg" alt="Shades of Winter — Jennie Hymas" />
-        </div>
-        <div class="work-content">
-          <h3 class="work-title">Shades of Winter</h3>
-          <p class="work-author">Jennie Hymas, TESC — Photography and Writing</p>
-          <p class="artist-statement">
-            Shades of Winter was chosen as my title because winter is often viewed as a cold and bleak season. However, I believe it is also a season filled with beauty, lessons, and transformation. Through my photography, I wanted to show that there can always be light within the darkness and that winter can be a time for reflection, rest, and personal growth. The season reveals forms of beauty that are often overlooked because we become too busy in our daily lives to notice them. Winter reminds us to slow down, observe, and listen to the world around us. I chose photography as my medium because I have always been fascinated by the winter months and the unique colors, textures, and landscapes created by frost, snow, and cold weather.
-          </p>
-          <a class="presentation-link" href="Shades%20of%20Winter.pptx">View Presentation (PowerPoint) &rarr;</a>
-        </div>
-      </article>
-
-      <!-- WORK 4 -->
-      <article class="work-card">
-        <div class="media-wrapper">
           <img src="Media/BecomingQuiet.jpg" alt="Becoming Quiet — John C." onerror="this.style.display='none'" />
         </div>
         <div class="work-content">
@@ -386,6 +382,21 @@
             “Winter makes me think about transition, breathing, liminality, and how beautiful this time of year can be.”
           </p>
           <a class="presentation-link" href="Media/Becoming%20Quiet.pdf" target="_blank" rel="noopener">Read Full Piece (PDF) &rarr;</a>
+        </div>
+      </article>
+
+      <!-- WORK 4 -->
+      <article class="work-card">
+        <div class="media-wrapper">
+          <img src="Shades.jpg" alt="Shades of Winter — Jennie Hymas" />
+        </div>
+        <div class="work-content">
+          <h3 class="work-title">Shades of Winter</h3>
+          <p class="work-author">Jennie Hymas, TESC — Photography and Writing</p>
+          <p class="artist-statement">
+            Shades of Winter was chosen as my title because winter is often viewed as a cold and bleak season. However, I believe it is also a season filled with beauty, lessons, and transformation. Through my photography, I wanted to show that there can always be light within the darkness and that winter can be a time for reflection, rest, and personal growth. The season reveals forms of beauty that are often overlooked because we become too busy in our daily lives to notice them. Winter reminds us to slow down, observe, and listen to the world around us. I chose photography as my medium because I have always been fascinated by the winter months and the unique colors, textures, and landscapes created by frost, snow, and cold weather.
+          </p>
+          <a class="presentation-link" href="Shades%20of%20Winter.pptx">View Presentation (PowerPoint) &rarr;</a>
         </div>
       </article>
 
