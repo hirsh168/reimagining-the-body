@@ -206,22 +206,23 @@
     }
 
     .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      display: flex;
       gap: 1.75rem;
-      align-items: start;
+      align-items: flex-start;
       margin-bottom: 3.5rem;
     }
 
-    @media (max-width: 900px) {
-      .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
+    .masonry-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.75rem;
     }
 
     @media (max-width: 600px) {
       .gallery-grid {
-        grid-template-columns: 1fr;
+        flex-direction: column;
       }
     }
 
@@ -496,6 +497,12 @@
       const filterButtons = Array.from(document.querySelectorAll(".filter-btn"));
       let activeFilter = "all";
 
+      function getColumnCount() {
+        if (window.innerWidth <= 600) return 1;
+        if (window.innerWidth <= 900) return 2;
+        return 3;
+      }
+
       function buildCard(work) {
         const article = document.createElement("article");
         article.className = "work-card";
@@ -598,7 +605,24 @@
         });
 
         grid.innerHTML = "";
-        filtered.forEach((work) => grid.appendChild(buildCard(work)));
+        const colCount = getColumnCount();
+        const cols = [];
+        for (let i = 0; i < colCount; i++) {
+          const col = document.createElement("div");
+          col.className = "masonry-col";
+          grid.appendChild(col);
+          cols.push(col);
+        }
+
+        filtered.forEach((work) => {
+          let shortest = cols[0];
+          for (let i = 1; i < cols.length; i++) {
+            if (cols[i].offsetHeight < shortest.offsetHeight) {
+              shortest = cols[i];
+            }
+          }
+          shortest.appendChild(buildCard(work));
+        });
 
         countEl.textContent = `Showing ${filtered.length} of ${WORKS.length} works`;
       }
@@ -613,9 +637,6 @@
       });
 
       searchInput.addEventListener("input", renderWorks);
+      window.addEventListener("resize", renderWorks);
       renderWorks();
     })();
-  </script>
-
-</body>
-</html>
