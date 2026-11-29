@@ -16,7 +16,7 @@
       --border-subtle: #e2dfd7;
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
     }
 
@@ -138,6 +138,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 1.75rem;
+      align-items: start;
       margin-bottom: 3.5rem;
     }
 
@@ -381,8 +382,21 @@
         Students, faculty, and visitors are warmly invited to share thoughts, questions, or responses to the works above.
       </p>
 
-      <!-- Paste your Giscus <script> snippet from index.html right below this line -->
-      <div class="giscus"></div>
+      <script src="https://giscus.app/client.js"
+              data-repo="hirsh168/reimagining-the-body"
+              data-repo-id="R_kgDOVwtRrw"
+              data-category="General"
+              data-category-id="DIC_kwDOVwtRr84DLRvb"
+              data-mapping="pathname"
+              data-strict="0"
+              data-reactions-enabled="1"
+              data-emit-metadata="0"
+              data-input-position="bottom"
+              data-theme="preferred_color_scheme"
+              data-lang="en"
+              crossorigin="anonymous"
+              async>
+      </script>
     </section>
   </main>
 
